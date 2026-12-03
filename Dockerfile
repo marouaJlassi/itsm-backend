@@ -3,8 +3,10 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+# dummy URL: prisma generate only needs the variable to exist, it never connects
 RUN DATABASE_URL="postgresql://ci:ci@localhost:5432/ci" npx prisma generate
 RUN npm run build
+
 FROM node:22-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
