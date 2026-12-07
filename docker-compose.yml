@@ -1,7 +1,6 @@
 services:
   backend:
     image: maroua256/itsm-backend:${IMAGE_TAG:-latest}
-    container_name: itsm-backend
     restart: unless-stopped
     environment:
       NODE_ENV: production
