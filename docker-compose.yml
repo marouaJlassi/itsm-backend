@@ -18,7 +18,6 @@ services:
 
   postgres:
     image: postgres:16-alpine
-    container_name: itsm-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-itsm}
@@ -35,7 +34,6 @@ services:
 
   prometheus:
     image: prom/prometheus:v2.55.1
-    container_name: itsm-prometheus
     restart: unless-stopped
     command:
       - --config.file=/etc/prometheus/prometheus.yml
@@ -51,7 +49,6 @@ services:
 
   grafana:
     image: grafana/grafana:11.3.0
-    container_name: itsm-grafana
     restart: unless-stopped
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
@@ -68,7 +65,6 @@ services:
 
   postgres-exporter:
     image: quay.io/prometheuscommunity/postgres-exporter:v0.15.0
-    container_name: itsm-postgres-exporter
     restart: unless-stopped
     environment:
       DATA_SOURCE_USER: ${POSTGRES_USER:-itsm}
@@ -81,7 +77,6 @@ services:
 
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:v0.49.1
-    container_name: itsm-cadvisor
     restart: unless-stopped
     privileged: true
     volumes:
