@@ -4,12 +4,10 @@ services:
     restart: unless-stopped
     environment:
       NODE_ENV: production
-      PORT: 3000
+      PORT: 3003
       DATABASE_URL: postgresql://${POSTGRES_USER:-itsm}:${POSTGRES_PASSWORD:-itsm123}@postgres:5432/${POSTGRES_DB:-itsm}
       JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
-      # add any other key your code reads with getOrThrow()/get()
-    ports:
-      - "3003:3000"
+    # no "ports:" on purpose
     depends_on:
       postgres:
         condition: service_healthy
