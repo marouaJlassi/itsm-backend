@@ -6,7 +6,15 @@ scrape_configs:
     static_configs:
       - targets: ["localhost:9090"]
 
-  - job_name: itsm-backend
+  - job_name: backend
     metrics_path: /metrics
     static_configs:
       - targets: ["backend:3000"]
+
+  - job_name: postgres
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]

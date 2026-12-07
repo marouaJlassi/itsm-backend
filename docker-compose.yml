@@ -9,7 +9,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
       # add any other key your code reads with getOrThrow()/get()
     ports:
-      - "3003:3003"
+      - "3003:3000"
     depends_on:
       postgres:
         condition: service_healthy
