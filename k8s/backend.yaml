@@ -17,7 +17,7 @@ spec:
           image: maroua256/itsm-backend:<TAG>
           imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 3000
+            - containerPort: 3003
           env:
             - name: NODE_ENV
               value: production
@@ -30,11 +30,11 @@ spec:
             requests: { cpu: 100m, memory: 128Mi }
             limits:   { cpu: 500m, memory: 512Mi }
           readinessProbe:
-            tcpSocket: { port: 3000 }
+            tcpSocket: { port: 3003 }
             initialDelaySeconds: 10
             periodSeconds: 5
           livenessProbe:
-            tcpSocket: { port: 3000 }
+            tcpSocket: { port: 3003 }
             initialDelaySeconds: 30
             periodSeconds: 10
 ---
@@ -47,6 +47,6 @@ spec:
   selector:
     app: itsm-backend
   ports:
-    - port: 3000
-      targetPort: 3000
+    - port: 3003
+      targetPort: 3003
       nodePort: 30300
