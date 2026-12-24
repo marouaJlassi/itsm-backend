@@ -3,6 +3,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: postgres-data
 spec:
+  storageClassName: standard
+  volumeName: pvc-f68aecc2-316e-4f0a-8338-69b06bb3c27f
   accessModes: ["ReadWriteOnce"]
   resources:
     requests:
